@@ -242,7 +242,7 @@ wheels = [
 [[package]]
 name = "mock-fintech-database"
 version = "0.1.0"
-source = { editable = "database" }
+source = { editable = "mock-order-db" }
 
 [[package]]
 name = "mock-fintech-env"
@@ -280,7 +280,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.115.0" },
-    { name = "mock-fintech-database", editable = "database" },
+    { name = "mock-fintech-database", editable = "mock-order-db" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.32.0" },
 ]
 

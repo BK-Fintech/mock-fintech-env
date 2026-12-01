@@ -6,7 +6,7 @@ ENV UV_COMPILE_BYTECODE=1 \
 
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
-COPY database ./database
+COPY mock-order-db ./mock-order-db
 COPY mock-payment-api ./mock-payment-api
 
 RUN uv sync --frozen --no-dev --package mock-payment-api
@@ -17,7 +17,7 @@ RUN useradd --create-home --shell /bin/bash appuser
 WORKDIR /app
 
 COPY --from=builder /app/.venv /app/.venv
-COPY --from=builder /app/database /app/database
+COPY --from=builder /app/mock-order-db /app/mock-order-db
 COPY --from=builder /app/mock-payment-api /app/mock-payment-api
 
 ENV PATH="/app/.venv/bin:$PATH" \

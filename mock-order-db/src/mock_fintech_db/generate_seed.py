@@ -64,7 +64,7 @@ def main() -> None:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("database/init-db"),
+        default=Path("mock-order-db/init-db"),
         help="Directory to write 01_schema.sql and 02_seed_orders.sql",
     )
     args = parser.parse_args()

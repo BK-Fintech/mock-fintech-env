@@ -14,4 +14,4 @@ build/
 .DS_Store
 
 # Generated SQL seeds (created at build time or via script)
-database/init-db/*.sql
+mock-order-db/init-db/*.sql

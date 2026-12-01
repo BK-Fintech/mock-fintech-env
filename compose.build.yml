@@ -2,7 +2,7 @@ services:
   order-db:
     build:
       context: .
-      dockerfile: database/Dockerfile
+      dockerfile: mock-order-db/Dockerfile
     image: ghcr.io/bk-fintech/mock-fintech-order-db:v1.0
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-admin}

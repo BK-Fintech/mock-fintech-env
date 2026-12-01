@@ -7,7 +7,7 @@ dependencies = []
 
 [tool.uv.workspace]
 members = [
-    "database",
+    "mock-order-db",
     "mock-payment-api",
 ]
 
@@ -21,7 +21,7 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["database/src", "mock-payment-api/src"]
+pythonpath = ["mock-order-db/src", "mock-payment-api/src"]
 
 [tool.ruff]
 line-length = 100
@@ -31,6 +31,6 @@ target-version = "py311"
 select = ["E", "F", "I", "UP", "B", "SIM"]
 
 [tool.pyrefly]
-project-includes = ["database/src", "mock-payment-api/src", "tests"]
-search-path = ["database/src", "mock-payment-api/src"]
+project-includes = ["mock-order-db/src", "mock-payment-api/src", "tests"]
+search-path = ["mock-order-db/src", "mock-payment-api/src"]
 python-version = "3.11"
