@@ -94,16 +94,22 @@ def generate_dataset(
 
             # Default timestamp in UTC; include boundary cases on first/last valid orders
             if idx == 1:
-                created_utc = datetime(day.year, day.month, day.day, 16, 55, 0, tzinfo=UTC)  # 23:55 +07:00
+                created_utc = datetime(
+                    day.year, day.month, day.day, 16, 55, 0, tzinfo=UTC
+                )  # 23:55 +07:00
             elif idx == 2 and day > days[0]:
                 prev = day - timedelta(days=1)
-                created_utc = datetime(prev.year, prev.month, prev.day, 17, 15, 0, tzinfo=UTC)  # 00:15 +07:00
+                created_utc = datetime(
+                    prev.year, prev.month, prev.day, 17, 15, 0, tzinfo=UTC
+                )  # 00:15 +07:00
             else:
                 created_utc = base_utc + timedelta(minutes=rng.randint(0, 1200))
 
             # Quarantine orders (4 per day) with PII preserved for M4
             if idx <= 4:
-                bad_amount = Decimal("-50000.00") if idx == 1 else (Decimal("0.00") if idx == 2 else amount)
+                bad_amount = (
+                    Decimal("-50000.00") if idx == 1 else (Decimal("0.00") if idx == 2 else amount)
+                )
                 bad_currency = "XYZ" if idx == 3 else "VND"
                 bad_customer = "" if idx == 4 else customer_id
                 orders.append(
@@ -125,7 +131,9 @@ def generate_dataset(
             if day == date(2026, 11, 20) and 5 <= idx <= 10:
                 new_status = "REFUNDED" if idx <= 6 else "PAID"
                 upd_day = date(2026, 11, 22) if idx <= 6 else date(2026, 11, 21)
-                updated_utc = datetime(upd_day.year, upd_day.month, upd_day.day, 9, idx, 0, tzinfo=UTC)
+                updated_utc = datetime(
+                    upd_day.year, upd_day.month, upd_day.day, 9, idx, 0, tzinfo=UTC
+                )
                 orders.append(
                     OrderRow(
                         order_id=order_id,
@@ -274,7 +282,9 @@ def generate_dataset(
         # ORPHAN_PAYMENT (3 per day)
         for orphan_idx in range(1, 4):
             p_utc = datetime(day.year, day.month, day.day, 6, orphan_idx * 10, 0, tzinfo=UTC)
-            orphan_order_id = None if orphan_idx == 3 else f"ORD-ORPHAN-{compact_day}-{orphan_idx:02d}"
+            orphan_order_id = (
+                None if orphan_idx == 3 else f"ORD-ORPHAN-{compact_day}-{orphan_idx:02d}"
+            )
             payments_by_date[day_str].append(
                 PaymentEvent(
                     txn_id=next_txn_id(day_str),

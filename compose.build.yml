@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: database/Dockerfile
-    image: mock-fintech-order-db:v1.0
+    image: ghcr.io/bk-fintech/mock-fintech-order-db:v1.0
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-admin}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-admin123}
@@ -19,7 +19,7 @@ services:
     build:
       context: .
       dockerfile: mock-payment-api/Dockerfile
-    image: mock-payment-api:v1.0
+    image: ghcr.io/bk-fintech/mock-payment-api:v1.0
     ports:
       - "8000:8000"
     healthcheck:

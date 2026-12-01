@@ -40,7 +40,8 @@ def _format_insert(rows: list[OrderRow]) -> str:
     joined = ",\n".join(values)
     return (
         "INSERT INTO public.orders "
-        "(order_id, customer_id, customer_email, customer_phone, amount, currency, status, created_at, updated_at)\n"
+        "(order_id, customer_id, customer_email, customer_phone, amount, "
+        "currency, status, created_at, updated_at)\n"
         f"VALUES\n{joined}\nON CONFLICT (order_id) DO NOTHING;\n"
     )
 

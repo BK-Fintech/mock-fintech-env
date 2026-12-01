@@ -39,7 +39,9 @@ def list_payments(
     limit: int = Query(default=50, ge=1, le=200),
 ):
     if not date_str:
-        raise HTTPException(status_code=400, detail="Missing required query parameter: date (YYYY-MM-DD)")
+        raise HTTPException(
+            status_code=400, detail="Missing required query parameter: date (YYYY-MM-DD)"
+        )
 
     try:
         date.fromisoformat(date_str)
@@ -70,15 +72,12 @@ def list_payments(
     end = start + limit
     page_slice = records[start:end]
 
-    # Repeat the last record of the previous page at the start of page >= 2 to simulate overlap duplicates
+    # Repeat the last record of the previous page at the start of page >= 2 (overlap duplicate)
     if page >= 2 and start > 0 and start < total_items and page_slice:
         overlap = records[start - 1]
         page_slice = [overlap, *page_slice]
 
-    payload = [
-        {k: v for k, v in asdict(item).items() if k != "local_date"}
-        for item in page_slice
-    ]
+    payload = [{k: v for k, v in asdict(item).items() if k != "local_date"} for item in page_slice]
 
     return {
         "data": payload,
