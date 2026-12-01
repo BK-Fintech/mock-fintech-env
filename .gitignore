@@ -1,0 +1,17 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Env & local data
+.env
+*.log
+.DS_Store
+
+# Generated SQL seeds (created at build time or via script)
+database/init-db/*.sql

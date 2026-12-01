@@ -1,0 +1,20 @@
+[project]
+name = "mock-payment-api"
+version = "0.1.0"
+description = "Mock Payment Gateway REST API for mock-fintech-env."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "mock-fintech-database",
+    "uvicorn[standard]>=0.32.0",
+]
+
+[tool.uv.sources]
+mock-fintech-database = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mock_payment_api"]
